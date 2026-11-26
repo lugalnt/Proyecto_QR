@@ -1,7 +1,7 @@
 FROM php:8.2-apache
 
 WORKDIR /var/www/html
-RUN a2enmod rewrite
+RUN a2enmod rewrite headers
 
 RUN apt-get update && apt-get install -y \
     curl git unzip libpng-dev libzip-dev \

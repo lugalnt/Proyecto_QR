@@ -31,11 +31,17 @@ jobs:
         if: hashFiles('composer.json') != ''
         run: composer install --no-interaction --prefer-dist
 
-      - name: Ejecutar pruebas unitarias (PHPUnit)
+      - name: Ejecutar pruebas unitarias y de seguridad (PHPUnit)
         run: phpunit --configuration phpunit.xml
 
       - name: Validar estandar de codigo PSR-12 (PHP_CodeSniffer)
         run: phpcs --standard=phpcs.xml
+
+      - name: Auditoria estatica de secretos y seguridad (DevSecOps)
+        run: |
+          echo "Verificando ausencia de archivos .env rastreados en Git..."
+          test -z "$(git ls-files '*.env')"
+          echo "Auditoria de seguridad aprobada."
 
   staging_release_and_smoke:
     name: 2. Entorno de Liberacion (Staging) y Smoke Tests
